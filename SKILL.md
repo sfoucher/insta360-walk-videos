@@ -30,7 +30,7 @@ Times `t` are seconds in the finished video. `anchors` are `[video seconds, inde
 ## Steps
 1. **Scan.** `recording_scan` every 5 s. Look at the sheets; never choose views by script alone.
 2. **Scenario.** Write `rows.json`, one row per shot: `{"n":1,"rec":"001","a":0,"b":13,"kind":"view|split|turn","speed":1,"yaw":104,"pitch":8}`. `a`, `b` are source seconds; a split has `top_yaw` and `bottom_yaw` instead of `yaw`.
-3. **Parts.** `gen.py` writes the part shots and `plan.json`.
+3. **Parts.** `gen.py` writes the part shots and `plan.json`. Before exporting, `shot_preview` each part and split, and change any view that the cameraman's head or body fills, without asking the user.
 4. **Export.** `clip_export` each part and split shot, rec709. Success is `verification.verified` with no unexpected repeated frames. Keep calls short (about 5 parts). Repeated frames: `drift.py part.json frame`. Too long: `halve.py`.
 5. **Lens looks (optional).** `lens.json` = `[[from_s, to_s, look, fov]]`, whole shots. `lens.py`, export the `_L` files, `lens.py join` until `ALL DONE`.
 6. **Chapter openings (optional).** `intro.json` = chapter start seconds. `intro.py`, export the `_I` files, `intro.py join` until `ALL DONE`.
