@@ -53,6 +53,8 @@ Download this repository as a ZIP and upload it as a skill in Claude's skill set
 
 ## First use
 
+The first run checks the setup and says what is missing. Claude cannot install reframe360 for you.
+
 Connect your footage folder in the desktop app, then:
 
 > Use insta360-walk-videos. My footage is in D:\INSTA360\2026. Ask me for my rules and save them in video_rules.md.

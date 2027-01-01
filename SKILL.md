@@ -7,6 +7,12 @@ description: Turn raw Insta360 360° footage (.insv) of walks, outings or museum
 
 Needs: the [reframe360](https://github.com/joshp123/reframe360) MCP server on the computer with the footage, a shell there with ffmpeg, Python and Pillow, and a cloud shell with internet for maps, photos and cards.
 
+## Check the setup
+First time in a footage folder, or after a missing-tool error:
+- reframe360: call `recording_list`. If the tool is absent or fails, give the user the install steps in the README (reframe360). They do that part; you cannot.
+- The shell on their computer: `python3 _work/tools/skill/check_setup.py` (after step 3 below). Install what is missing if the network allows it (`pip install pillow pillow-heif`); otherwise say what to install.
+- Cloud tools (Node, HyperFrames, MapLibre): install them yourself when a step needs them.
+
 ## Before any work
 1. Read `video_rules.md` and `_work/PIPELINE.md` in the footage folder. The user's rules (framing, who may appear, lens looks, privacy, publishing) live there and win over this skill. If there is no rules file, ask for the rules and write one.
 2. Check the output folder. Never redo a delivered video unless asked. Never overwrite footage or finished videos: a redo gets a new version name.
