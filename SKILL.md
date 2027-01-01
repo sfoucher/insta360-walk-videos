@@ -5,7 +5,7 @@ description: Turn raw Insta360 360° footage (.insv) of walks, outings or museum
 
 # Insta360 walk videos
 
-Needs: the reframe360 MCP server on the computer with the footage, a shell there with ffmpeg, Python and Pillow, and a cloud shell with internet for maps, photos and cards.
+Needs: the [reframe360](https://github.com/joshp123/reframe360) MCP server on the computer with the footage, a shell there with ffmpeg, Python and Pillow, and a cloud shell with internet for maps, photos and cards.
 
 ## Before any work
 1. Read `video_rules.md` and `_work/PIPELINE.md` in the footage folder. The user's rules (framing, who may appear, lens looks, privacy, publishing) live there and win over this skill. If there is no rules file, ask for the rules and write one.
@@ -45,6 +45,29 @@ Times `t` are seconds in the finished video. `anchors` are `[video seconds, inde
 - **Route map.** In the cloud: `route.py`, then `basemap.js` (needs `maplibre-gl@4` and `puppeteer-core`). Check the line against the frames. Never start or end at a home or hotel. Add an OpenStreetMap credit before a public upload.
 - **Overlay.** Put `base.png`, `px.json`, `route.json`, `photos.json`, `p*.jpg` in the work folder. `maps.py` writes the maps and `items.json`; `overlay.py` until `DONE`. Use a new work folder for a new attempt: finished segments are reused. Check frames, including that nothing covers a card.
 - `maps.py` always adds maps. For photos alone, remove the `map` entries from `items.json`.
+
+## Museum videos
+Two kinds, both driven by `museum.json` plus `video.json` (`recordings`), with `scripts/museum.py`. The museum rules in `video_rules.md` win (lens, privacy, music). Cards are drawn by the script, so HyperFrames is not needed.
+
+```json
+{
+ "place": "MUSEUM NAME · DATE",
+ "artworks": [{"id":"a01","rec":"001","t0":238,"t1":244,"fov":85,
+   "obs":[[239,75,5,90,0.62,0.40]], "title":"","artist":"","date":"","fact":""}],
+ "photos": [{"file":"jpg/003.jpg","time":"16:05:51","seconds":6,"title":"","sub":"","text":""}],
+ "chapters": [{"at":["001",0],"title":"","coming":""}]
+}
+```
+- `obs` says where the work is in frames you looked at: `[source seconds, view yaw, view pitch, view fov, x, y]`, x and y as fractions of the frame (rectilinear 16:9). Or give `keys`: `[source seconds, yaw, pitch]`.
+- `at` is `[recording, source seconds]` or `"art:<id>"`. A photo has `at` or `time` (clock time).
+- Leave `title` empty for a work you could not identify: no card.
+
+Steps: scan and find the works, then identify each from its label and confirm on the museum's own site (an unidentified work: a tight crop with no people in Google Lens). `museum.py shots`; `clip_export` each `art_<id>.json` to `art_<id>.mov`; check every clip by eye (the work is centred, no visitor's face if the rules say so).
+- **Artworks only:** `museum.py art OUT.mp4` until `DONE`.
+- **Whole visit:** first make the walk parts (steps 2-4 above, `view` rows at speed 1, no splits), then `museum.py walk OUT.mp4` until `DONE`. Photos full screen with captions taken from the labels. For an album, run `photos.py fetch` then `museum.py fetch` in the cloud.
+- **Music:** `museum.py music IN.mp4 OUT.mp4 track1 track2 ...` with public-domain or Creative Commons recordings; credit them in the `.md`.
+
+Add `plan` after `OUT.mp4` to list cards and chapters without rendering. Use a new work folder or delete `seg_*` only if you created it, since finished segments are reused. Check a frame per card.
 
 ## Traps
 - Commands on the computer may stop after 3 minutes and background jobs die: rerun the resumable scripts.

@@ -1,0 +1,54 @@
+# insta360-walk-videos
+
+A Claude skill that turns raw Insta360 360° footage (`.insv`) into YouTube-ready videos: reframed views, chapter cards, checked fun facts, route maps, timed photos, and museum videos. You upload to YouTube yourself.
+
+## What you need
+
+| Item | Needed? | Why |
+|---|---|---|
+| Claude desktop app, on the computer that holds the footage | **Yes** | Runs reframe360 and reads your footage folder. You can chat from the web or your phone while it stays open. |
+| [reframe360](https://github.com/joshp123/reframe360) installed in the desktop app | **Yes** | Renders the views from the 360° files. |
+| Original `.insv` files, downloaded to the computer | **Yes** | Cloud-only files cannot be read. |
+| `ffmpeg`, Python 3 and Pillow in the shell Claude runs on your computer | **Yes** | Assembles the video. `pillow-heif` too for HEIC photos. |
+| Code execution with network access in Claude | For walk cards, maps and albums | Renders cards (HyperFrames, Node) and maps (MapLibre, headless Chromium). It must reach Google Photos, OpenStreetMap and OpenFreeMap. |
+| Google Photos album shared by link | Optional | Only to add your photos. Museum videos also accept photo files on the computer. |
+| Claude in Chrome extension | Optional | Only to look up an unknown monument or artwork with Google Lens. |
+
+Tested with an Insta360 X4 Air on Windows 11. The scripts expect a Linux shell with DejaVu fonts. Other cameras and systems are untested.
+
+## Install
+
+Download this repository as a ZIP and upload it as a skill in Claude's skill settings (custom skills must be allowed on your account).
+
+## First use
+
+Connect your footage folder in the desktop app, then:
+
+> Use insta360-walk-videos. My footage is in D:\INSTA360\2026. Ask me for my rules and save them in video_rules.md.
+
+## Example prompts
+
+**Walks**
+- "Make a video of my walk on June 4."
+- "Which days in the footage folder have no video yet?"
+- "Process the next three outings without waiting for my approval."
+- "Redo the June 6 video as a new version with fewer chapters: one per major place."
+
+**Route map and photos**
+- "Add a route map to the June 14 walk."
+- "Add the photos I took during this walk: https://photos.app.goo.gl/..."
+
+**Museums**
+- "Make an art video of my museum visit on June 7: centre each artwork and add its title and artist."
+- "Make the whole museum visit with my photos captioned from the labels, and classical music."
+
+**Rules and checks**
+- "Never show my companion's name in public text. Update the rules."
+- "Before I upload, list every moment with a face, a licence plate or a child."
+
+## Good to know
+
+- Your footage and finished videos are never deleted or overwritten.
+- Place names and facts are used only when confirmed. Check them before publishing.
+- Maps need an OpenStreetMap credit if the video is public.
+- A long walk takes hours to render.
