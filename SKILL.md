@@ -46,15 +46,15 @@ Use them where the session can start agents with a chosen model; otherwise do th
 5. **Lens looks (optional).** `lens.json` = `[[from_s, to_s, look, fov]]`, whole shots. `lens.py`, export the `_L` files, `lens.py join` until `ALL DONE`.
 6. **Chapter openings (optional).** `intro.json` = chapter start seconds. `intro.py`, export the `_I` files, `intro.py join` until `ALL DONE`.
 7. **Places and facts.** `places.py`, then `sheets.py`. Read signs and plaques; confirm each name and fact on the web. Leave unconfirmed places unnamed.
-8. **Cards.** Choose chapters, then cards. `cards.py` writes `index.html` and `slots.json` (put `gsap.min.js` beside `index.html`); render with HyperFrames (transparent WebM, `cards.webm`). In a background shell use `HYPERFRAMES_RENDER_DETACHED=1 setsid nohup`.
+8. **Cards.** Choose chapters, then cards. A card or chapter that would hide the view at the bottom left gets `"top": true`. `cards.py` writes `index.html`, `slots.json` and `tops.json` (put `gsap.min.js` beside `index.html`); render with HyperFrames (transparent WebM, `cards.webm`). In a background shell use `HYPERFRAMES_RENDER_DETACHED=1 setsid nohup`.
 9. **Assemble.** `bash splits.sh` until `left 0`; `compose.py` until all parts are done; `ls d_*.mov | sort -V | sed "s/.*/file '&'/" > list.txt`; `join.py <output>` until `DONE`.
 10. **Check.** `check.py <output>`, then look at `check.jpg`.
 11. **Text.** Write `<video name>.md`: title, description, chapters (first is `00:00`), then what to check before publishing (faces, plates, children, uncertain names) and fact sources.
 
 ## Extras (only if the rules or the user ask)
-- **Photos.** In the cloud: `photos.py fetch`, look at the sheets, list repeats and videos in `photos.skip`, `photos.py place`. Tell the user which photos show faces.
+- **Photos.** In the cloud, with `tops.json` beside `video.json`: `photos.py fetch`, look at the sheets, list repeats and videos in `photos.skip`, `photos.py place`. Tell the user which photos show faces.
 - **Route map.** In the cloud: `route.py`, then `basemap.js` (needs `maplibre-gl@4` and `puppeteer-core`). Check the line against the frames. Never start or end at a home or hotel. Add an OpenStreetMap credit before a public upload.
-- **Overlay.** Put `base.png`, `px.json`, `route.json`, `photos.json`, `p*.jpg` in the work folder. `maps.py` writes the maps and `items.json`; `overlay.py` until `DONE`. Use a new work folder for a new attempt: finished segments are reused. Check frames, including that nothing covers a card.
+- **Overlay.** Put `base.png`, `px.json`, `route.json`, `photos.json`, `tops.json`, `p*.jpg` in the work folder. `maps.py` writes the maps and `items.json`; `overlay.py` until `DONE`. Use a new work folder for a new attempt: finished segments are reused. Check frames, including that nothing covers a card.
 - `maps.py` always adds maps. For photos alone, remove the `map` entries from `items.json`.
 
 ## Museum videos

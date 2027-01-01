@@ -40,13 +40,15 @@ def pos(t):
     return L
 PH=json.load(open('photos.json')) if os.path.exists('photos.json') else []
 SZ=(600,467);out=[]
+TOP=json.load(open('tops.json')) if os.path.exists('tops.json') else []  # from cards.py
 for k,t in enumerate(ts):
     a,b=pos(t),pos(ts[k+1]) if k+1<len(ts) else L
     if k==0: fn=lambda u:frame(0,L*ease((u-.4)/3),SZ,'Approximate route')
     else: fn=lambda u,a=a,b=b:frame(a,a+(b-a)*ease((u-.4)/2),SZ,'Approximate route')
     write(f'map{k}',120,fn,SZ)
     s=round(t*F);busy=any(round(x['t']*F)<s+240 and s<round(x['t']*F)+150 for x in PH)
-    out.append([f'map{k}.mov',s,240,1280,573] if k==0 else [f'map{k}.mov',s,240,40 if busy else 1280,40])
+    low=any(a<t+8 and t<b for a,b in TOP)  # a card at the top: map goes bottom right
+    out.append([f'map{k}.mov',s,240,1280,573] if low else [f'map{k}.mov',s,240,40 if busy else 1280,40])
 km=sum(legs)/1000
 write('mapend',70,lambda u:frame(L*ease((u-.4)/4),0,(780,607),'Approximate route, '+(f'{km:.1f} km' if km<10 else f'{km:.0f} km')),(780,607),10)
 out.append(['mapend.mov',N-210,210,570,120])
