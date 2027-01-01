@@ -1,5 +1,5 @@
 // renders the basemap once with MapLibre; writes base.png and the route in pixel coords (px.json)
-const puppeteer=require('puppeteer-core'),fs=require('fs'),{execFile}=require('child_process');
+const puppeteer=require(require.resolve('puppeteer-core',{paths:[process.cwd()]})),fs=require('fs'),{execFile}=require('child_process');
 const chrome=process.env.CHROME||require('child_process').execSync('ls -d /opt/pw-browsers/chromium_headless_shell-*/*/chrome-headless-shell | tail -1').toString().trim();
 const coords=JSON.parse(fs.readFileSync('route.json')).routes[0].geometry.coordinates;
 (async()=>{

@@ -48,7 +48,7 @@ for k,t in enumerate(ts):
     s=round(t*F);busy=any(round(x['t']*F)<s+240 and s<round(x['t']*F)+150 for x in PH)
     out.append([f'map{k}.mov',s,240,1280,573] if k==0 else [f'map{k}.mov',s,240,40 if busy else 1280,40])
 km=sum(legs)/1000
-write('mapend',70,lambda u:frame(L*ease((u-.4)/4),0,(780,607),f'Approximate route, {km:.0f} km'),(780,607),10)
+write('mapend',70,lambda u:frame(L*ease((u-.4)/4),0,(780,607),'Approximate route, '+(f'{km:.1f} km' if km<10 else f'{km:.0f} km')),(780,607),10)
 out.append(['mapend.mov',N-210,210,570,120])
 out+=[[f"p{x['i']:03d}.jpg",round(x['t']*F),150,'W-w-48',90] for x in PH]
 assert all(o[1]+150<=N for o in out),'something runs past the end'
