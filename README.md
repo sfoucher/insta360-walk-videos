@@ -48,6 +48,9 @@ Connect your footage folder in the desktop app, then:
 
 ## Good to know
 
+- Tested on 4K 360° footage (1920×1920 per lens); the museum tools also on 8K. Output is 1080p.
+- None of the test footage had GPS data. Places and route points come from the pictures and are entered in `video.json`.
+
 - Your footage and finished videos are never deleted or overwritten.
 - Place names and facts are used only when confirmed. Check them before publishing.
 - Maps need an OpenStreetMap credit if the video is public.
