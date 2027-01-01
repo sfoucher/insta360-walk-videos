@@ -18,6 +18,37 @@ Tested with an Insta360 X4 Air on Windows 11. The scripts expect a Linux shell w
 
 ## Install
 
+### 1. reframe360
+
+[reframe360](https://github.com/joshp123/reframe360) is the MCP server that renders views from `.insv` files. Install it on the computer that holds the footage. It needs Python 3.10+, `ffmpeg` and `ffprobe` on your `PATH`.
+
+On Windows, install the tools in PowerShell:
+
+```powershell
+winget install --id astral-sh.uv -e
+winget install --id Git.Git -e
+winget install --id Gyan.FFmpeg -e
+```
+
+Then, in the Claude desktop app, open Settings > Developer > Edit Config. Add this to `claude_desktop_config.json` (keep any servers already there):
+
+```json
+{
+  "mcpServers": {
+    "reframe360": {
+      "command": "uvx",
+      "args": ["--from", "git+https://github.com/joshp123/reframe360", "reframe360-mcp"]
+    }
+  }
+}
+```
+
+Quit the app fully and open it again. Ask Claude: "List the recordings in my footage folder with reframe360."
+
+If the server does not start, put the full path to `uvx.exe` in `command` (`where.exe uvx` shows it). You can also run `pip install git+https://github.com/joshp123/reframe360` and use `reframe360-mcp` as the command. See the [reframe360 README](https://github.com/joshp123/reframe360) for changes.
+
+### 2. The skill
+
 Download this repository as a ZIP and upload it as a skill in Claude's skill settings (custom skills must be allowed on your account).
 
 ## First use
