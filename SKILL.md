@@ -27,11 +27,15 @@ Needs: the [reframe360](https://github.com/joshp123/reframe360) MCP server on th
 ```
 Times `t` are seconds in the finished video. `anchors` are `[video seconds, index of the waypoint reached]`. `lonlat` is optional. `offset_s` corrects a phone clock that differs from the camera.
 
+## Helper agents
+Use them where the session can start agents with a chosen model; otherwise do these two jobs yourself. Neither waits for the user.
+
 ## Steps
 1. **Scan.** `recording_scan` every 5 s. Look at the sheets; never choose views by script alone.
 2. **Scenario.** Write `rows.json`, one row per shot: `{"n":1,"rec":"001","a":0,"b":13,"kind":"view|split|turn","speed":1,"yaw":104,"pitch":8}`. `a`, `b` are source seconds; a split has `top_yaw` and `bottom_yaw` instead of `yaw`.
 3. **Parts.** `gen.py` writes the part shots and `plan.json`. Before exporting, `shot_preview` each part and split, and change any view that the cameraman's head or body fills, without asking the user.
-4. **Export.** `clip_export` each part and split shot, rec709. Success is `verification.verified` with no unexpected repeated frames. Keep calls short (about 5 parts). Repeated frames: `drift.py part.json frame`. Too long: `halve.py`.
+   **Opus review.** Before any export, start an agent with `model: opus`. Give it `video_rules.md`, `rows.json`, the scan sheets and the previews. Ask for a list of problems by shot number: rule breaks, a blocked or dull view, a missed monument, bad timing. Apply the fixes to `rows.json`, rerun `gen.py` and preview the changed shots.
+4. **Export.** Give this to one agent with `model: haiku`, and tell it: send one `clip_export` per message and never run two at once; skip a clip whose `.mp4` exists; after a timeout, check every 60 s until the `.mp4` appears or its `.part` file stops growing, then retry once; do not edit any file; report each failed clip with its exact error. Fix the reported clips yourself and hand them back. Check the files yourself before step 5. `clip_export` each part and split shot, rec709. Success is `verification.verified` with no unexpected repeated frames. Keep calls short (about 5 parts). Repeated frames: `drift.py part.json frame`. Too long: `halve.py`.
 5. **Lens looks (optional).** `lens.json` = `[[from_s, to_s, look, fov]]`, whole shots. `lens.py`, export the `_L` files, `lens.py join` until `ALL DONE`.
 6. **Chapter openings (optional).** `intro.json` = chapter start seconds. `intro.py`, export the `_I` files, `intro.py join` until `ALL DONE`.
 7. **Places and facts.** `places.py`, then `sheets.py`. Read signs and plaques; confirm each name and fact on the web. Leave unconfirmed places unnamed.
