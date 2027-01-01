@@ -2,6 +2,12 @@
 
 A Claude skill that turns raw Insta360 360° footage (`.insv`) into YouTube-ready videos: reframed views, chapter cards, checked fun facts, route maps, timed photos, and museum videos. You upload to YouTube yourself.
 
+## Sample
+
+[![Sample: chapter card and route map, photo insert, split screen](sample/paris-walk-sample.gif)](sample/paris-walk-sample.mp4)
+
+The first 64 seconds of a walk in Paris, made with this skill ([video, 720p, no sound](sample/paris-walk-sample.mp4)). Map data © OpenStreetMap contributors.
+
 ## What you need
 
 | Item | Needed? | Why |
